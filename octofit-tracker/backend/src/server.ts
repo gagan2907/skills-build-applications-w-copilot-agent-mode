@@ -1,7 +1,7 @@
 import express from 'express';
-import apiRouter from './routes';
-import { connectDatabase, connectionString } from './config/database';
-import { getBackendBaseUrl } from './utils/baseUrl';
+import apiRouter from './routes/index.js';
+import { connectDatabase, connectionString } from './config/database.js';
+import { getBackendBaseUrl } from './utils/baseUrl.js';
 
 const app = express();
 const PORT = process.env.PORT || 8000;

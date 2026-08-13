@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { User } from '../models/User';
+import { User } from '../models/User.js';
 const usersRouter = Router();
 usersRouter.get('/', async (_req, res) => {
     const users = await User.find().sort({ createdAt: -1 });

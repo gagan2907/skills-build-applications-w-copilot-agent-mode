@@ -1,8 +1,11 @@
 import { Router } from 'express';
-import { Leaderboard } from '../models/Leaderboard';
+import { Leaderboard } from '../models/Leaderboard.js';
 const leaderboardRouter = Router();
 leaderboardRouter.get('/', async (req, res) => {
-    const period = req.query.period || 'all-time';
+    const periodParam = req.query.period;
+    const period = periodParam === 'weekly' || periodParam === 'monthly' || periodParam === 'all-time'
+        ? periodParam
+        : 'all-time';
     const rows = await Leaderboard.find({ period })
         .populate('userId', 'username fullName')
         .sort({ rank: 1 });
