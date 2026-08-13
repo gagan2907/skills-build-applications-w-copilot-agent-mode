@@ -1,7 +1,6 @@
 import express from 'express';
 import apiRouter from './routes/index.js';
 import { connectDatabase, connectionString } from './config/database.js';
-import { getBackendBaseUrl } from './utils/baseUrl.js';
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -26,7 +25,10 @@ app.use((error: unknown, _req: express.Request, res: express.Response, _next: ex
 async function startServer() {
   try {
     await connectDatabase();
-    const baseUrl = getBackendBaseUrl(Number(PORT));
+    const codespaceName = process.env.CODESPACE_NAME;
+    const baseUrl = codespaceName
+      ? `https://${codespaceName}-8000.app.github.dev`
+      : `http://localhost:${PORT}`;
     
     app.listen(PORT, () => {
       console.log(`Server running on ${baseUrl}`);
